@@ -1,66 +1,39 @@
 document.addEventListener("DOMContentLoaded", () => {
     // =========================================
-    // 1. DATOS INICIALES Y ESTADO GLOBAL
+    // 1. INICIALIZACIÓN DE FIREBASE
     // =========================================
-    const ADMIN_EMAIL = "admin@dtech.com";
-    const ADMIN_PASS = "Dtech2026";
+    const firebaseConfig = {
+        apiKey: "AIzaSyB1LWmHvPzUTJS0_WyYYgahfbvor0gIhKM",
+        authDomain: "d-tech-media-solutions.firebaseapp.com",
+        projectId: "d-tech-media-solutions",
+        storageBucket: "d-tech-media-solutions.firebasestorage.app",
+        messagingSenderId: "600545708326",
+        appId: "1:600545708326:web:f1eeaea6f0642e227ad9e7",
+        measurementId: "G-CXMQ5MY034"
+    };
+
+    if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+    }
+
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    const ADMIN_EMAIL = "aldas.dillan.da@gmail.com";
     const WHATSAPP_NUMBER = "593962585121";
 
-    const DEFAULT_PRODUCTS = [
-        {
-            id: "prod-1",
-            name: "SSD NVMe M.2 1TB PCIe 4.0",
-            price: 68.00,
-            stock: 6,
-            category: "Hardware",
-            image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80",
-            desc: "Unidad de estado sólido de alta velocidad para actualización de laptops y PC. Incluye instalación opcional."
-        },
-        {
-            id: "prod-2",
-            name: "Interruptor Inteligente Wi-Fi Touch (2 Canales)",
-            price: 24.50,
-            stock: 10,
-            category: "Domótica",
-            image: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=80",
-            desc: "Compatible con Alexa, Google Home y app móvil. Panel de vidrio templado con control remoto."
-        },
-        {
-            id: "prod-3",
-            name: "Licencia Windows 11 Pro + Office 2021 Pro Plus",
-            price: 29.00,
-            stock: 25,
-            category: "Software",
-            image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
-            desc: "Activación original permanente con soporte remoto incluido para instalación."
-        },
-        {
-            id: "prod-4",
-            name: "Memoria RAM DDR4 16GB 3200MHz Laptop",
-            price: 42.00,
-            stock: 8,
-            category: "Hardware",
-            image: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80",
-            desc: "Módulo SODIMM de alto rendimiento para multitarea fluida y mejora de rendimiento."
-        }
-    ];
+    let currentUser = null;
+    let allProducts = [];
 
-    function getProducts() {
-        const stored = localStorage.getItem("dtech_products");
-        if (!stored) {
-            localStorage.setItem("dtech_products", JSON.stringify(DEFAULT_PRODUCTS));
-            return DEFAULT_PRODUCTS;
-        }
-        return JSON.parse(stored);
-    }
-
-    function saveProducts(products) {
-        localStorage.setItem("dtech_products", JSON.stringify(products));
-    }
-
-    function getCurrentUser() {
-        const user = localStorage.getItem("dtech_current_user");
-        return user ? JSON.parse(user) : null;
+    // =========================================
+    // 2. UTILIDADES (TOAST Y CARRITO LOCAL)
+    // =========================================
+    function showToast(message) {
+        const toast = document.getElementById("toastNotification");
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3400);
     }
 
     function getCart() {
@@ -73,16 +46,15 @@ document.addEventListener("DOMContentLoaded", () => {
         updateCartBadge();
     }
 
-    function showToast(message) {
-        const toast = document.getElementById("toastNotification");
-        if (!toast) return;
-        toast.textContent = message;
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 3200);
+    function updateCartBadge() {
+        const totalQty = getCart().reduce((sum, item) => sum + item.qty, 0);
+        document.querySelectorAll("#navCartCount").forEach(el => el.textContent = totalQty);
     }
 
+    updateCartBadge();
+
     // =========================================
-    // 2. NAVEGACIÓN, MENÚ MÓVIL Y SESIÓN EN HEADER
+    // 3. NAVEGACIÓN, MENÚ MÓVIL Y ANIMACIONES
     // =========================================
     const navbar = document.getElementById("navbar");
     if (navbar && !navbar.classList.contains("scrolled")) {
@@ -100,29 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    function updateAuthUI() {
-        const user = getCurrentUser();
-        const authNavBtn = document.getElementById("authNavBtn");
-        const mobileAuthLink = document.getElementById("mobileAuthLink");
-        if (user) {
-            const label = user.role === "admin" ? "Panel Admin" : user.name.split(" ")[0];
-            if (authNavBtn) authNavBtn.textContent = label;
-            if (mobileAuthLink) mobileAuthLink.textContent = label;
-        }
-    }
-
-    function updateCartBadge() {
-        const cart = getCart();
-        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-        document.querySelectorAll("#navCartCount").forEach(el => el.textContent = totalQty);
-    }
-
-    updateAuthUI();
-    updateCartBadge();
-
-    // =========================================
-    // 3. CARRUSEL HERO Y SCROLL REVEAL
-    // =========================================
+    // Carrusel Hero
     const slides = document.querySelectorAll(".slide");
     const dots = document.querySelectorAll(".dot");
     const prevBtn = document.querySelector(".prev");
@@ -153,6 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
         startAutoSlide();
     }
 
+    // Scroll Reveal
     const reveals = document.querySelectorAll(".reveal");
     if (reveals.length > 0) {
         const observer = new IntersectionObserver((entries) => {
@@ -164,29 +115,66 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =========================================
-    // 4. LÓGICA DE TIENDA EN LÍNEA (tienda.html)
+    // 4. ESTADO DE AUTENTICACIÓN EN TIEMPO REAL
+    // =========================================
+    auth.onAuthStateChanged((user) => {
+        currentUser = user;
+        const authNavBtn = document.getElementById("authNavBtn");
+        const mobileAuthLink = document.getElementById("mobileAuthLink");
+        const storeUserBanner = document.getElementById("storeUserBanner");
+
+        if (user) {
+            const isAdmin = user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+            const displayName = user.displayName || (isAdmin ? "Dillan (Admin)" : user.email.split("@")[0]);
+            const label = isAdmin ? "Panel Admin" : displayName.split(" ")[0];
+
+            if (authNavBtn) authNavBtn.textContent = label;
+            if (mobileAuthLink) mobileAuthLink.textContent = label;
+            if (storeUserBanner) {
+                storeUserBanner.innerHTML = `Conectado como <strong>${displayName}</strong> (${user.email}) — Ya puedes agregar productos y generar tu orden.`;
+            }
+        } else {
+            if (authNavBtn) authNavBtn.textContent = "Ingresar";
+            if (mobileAuthLink) mobileAuthLink.textContent = "Iniciar Sesión";
+            if (storeUserBanner) {
+                storeUserBanner.textContent = "Inicia sesión con tu cuenta de cliente para agregar productos al carrito y generar tu orden.";
+            }
+        }
+
+        // Si estamos en login.html, actualiza la vista del dashboard
+        if (document.getElementById("authFormsContainer")) {
+            renderAccountView();
+        }
+    });
+
+    // =========================================
+    // 5. TIENDA EN LÍNEA CON FIRESTORE (tienda.html)
     // =========================================
     const productsGrid = document.getElementById("productsGrid");
     if (productsGrid) {
-        const user = getCurrentUser();
-        const storeUserBanner = document.getElementById("storeUserBanner");
-        if (user && storeUserBanner) {
-            storeUserBanner.innerHTML = `Conectado como <strong>${user.name}</strong> (${user.email}) — Ya puedes agregar artículos y generar tu orden.`;
-        }
-
         let selectedCategory = "Todos";
         let searchQuery = "";
 
+        productsGrid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1; text-align: center;">Cargando catálogo desde la nube...</p>`;
+
+        // Escucha en tiempo real de la colección 'productos'
+        db.collection("productos").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
+            allProducts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            renderStore();
+        }, (error) => {
+            console.error("Error leyendo productos:", error);
+            productsGrid.innerHTML = `<p style="color: #f87171; grid-column: 1/-1; text-align: center;">Error al cargar el catálogo. Verifica las reglas de Firestore.</p>`;
+        });
+
         function renderStore() {
-            const products = getProducts();
-            const filtered = products.filter(p => {
+            const filtered = allProducts.filter(p => {
                 const matchCat = selectedCategory === "Todos" || p.category === selectedCategory;
-                const matchSearch = p.name.toLowerCase().includes(searchQuery) || p.desc.toLowerCase().includes(searchQuery);
+                const matchSearch = (p.name || "").toLowerCase().includes(searchQuery) || (p.desc || "").toLowerCase().includes(searchQuery);
                 return matchCat && matchSearch;
             });
 
             if (filtered.length === 0) {
-                productsGrid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1; text-align: center;">No se encontraron productos con ese criterio.</p>`;
+                productsGrid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1; text-align: center;">No hay productos publicados en esta categoría todavía.</p>`;
                 return;
             }
 
@@ -219,15 +207,13 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         function handleAddToCart(productId) {
-            const activeUser = getCurrentUser();
-            if (!activeUser) {
+            if (!currentUser) {
                 showToast("Debes iniciar sesión para comprar. Redirigiendo...");
                 setTimeout(() => { window.location.href = "login.html"; }, 1200);
                 return;
             }
 
-            const products = getProducts();
-            const product = products.find(p => p.id === productId);
+            const product = allProducts.find(p => p.id === productId);
             if (!product || product.stock <= 0) return;
 
             const cart = getCart();
@@ -248,7 +234,6 @@ document.addEventListener("DOMContentLoaded", () => {
             showToast(`"${product.name}" agregado al carrito.`);
         }
 
-        // Filtros y búsqueda
         document.querySelectorAll(".filter-btn").forEach(btn => {
             btn.addEventListener("click", () => {
                 document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -318,9 +303,9 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
-        document.getElementById("checkoutWhatsappBtn")?.addEventListener("click", () => {
-            const activeUser = getCurrentUser();
-            if (!activeUser) {
+        // Guardar pedido en Firestore y abrir WhatsApp
+        document.getElementById("checkoutWhatsappBtn")?.addEventListener("click", async () => {
+            if (!currentUser) {
                 window.location.href = "login.html";
                 return;
             }
@@ -337,15 +322,28 @@ document.addEventListener("DOMContentLoaded", () => {
                 return `- ${item.qty}x ${item.name} ($${sub.toFixed(2)})`;
             }).join("%0A");
 
-            const msg = `Hola D-Tech Media Solutions, soy *${activeUser.name}* (${activeUser.email}). Quisiera realizar el siguiente pedido:%0A%0A${lines}%0A%0A*Total estimado: $${total.toFixed(2)}*`;
+            const clientName = currentUser.displayName || currentUser.email;
+
+            try {
+                await db.collection("pedidos").add({
+                    clienteNombre: clientName,
+                    clienteEmail: currentUser.email,
+                    items: cart,
+                    total: total,
+                    estado: "Pendiente",
+                    fecha: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            } catch (err) {
+                console.warn("No se pudo registrar en Firestore, continuando a WhatsApp:", err);
+            }
+
+            const msg = `Hola D-Tech Media Solutions, soy *${clientName}* (${currentUser.email}). Quisiera realizar el siguiente pedido:%0A%0A${lines}%0A%0A*Total estimado: $${total.toFixed(2)}*`;
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
         });
-
-        renderStore();
     }
 
     // =========================================
-    // 5. LOGIN, REGISTRO Y MODO ADMINISTRADOR (login.html)
+    // 6. LOGIN, REGISTRO Y MODO ADMINISTRADOR (login.html)
     // =========================================
     const authFormsContainer = document.getElementById("authFormsContainer");
     const userDashboard = document.getElementById("userDashboard");
@@ -370,85 +368,71 @@ document.addEventListener("DOMContentLoaded", () => {
             loginForm.classList.add("hidden");
         });
 
-        // Registro de nuevo cliente
-        registerForm.addEventListener("submit", (e) => {
+        // Registro en Firebase Auth
+        registerForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             const name = document.getElementById("regName").value.trim();
             const phone = document.getElementById("regPhone").value.trim();
             const email = document.getElementById("regEmail").value.trim().toLowerCase();
             const password = document.getElementById("regPassword").value;
 
-            const users = JSON.parse(localStorage.getItem("dtech_users") || "[]");
-            if (users.some(u => u.email === email) || email === ADMIN_EMAIL) {
-                showToast("Ese correo ya está registrado.");
-                return;
+            try {
+                const cred = await auth.createUserWithEmailAndPassword(email, password);
+                await cred.user.updateProfile({ displayName: `${name} (${phone})` });
+                showToast("Cuenta creada con éxito en la nube.");
+                renderAccountView();
+            } catch (error) {
+                if (error.code === "auth/email-already-in-use") showToast("Ese correo ya está registrado.");
+                else if (error.code === "auth/weak-password") showToast("La contraseña debe tener al menos 6 caracteres.");
+                else showToast("Error al registrar: " + error.message);
             }
-
-            const newUser = { name, phone, email, password, role: "client" };
-            users.push(newUser);
-            localStorage.setItem("dtech_users", JSON.stringify(users));
-            localStorage.setItem("dtech_current_user", JSON.stringify(newUser));
-            showToast("Cuenta creada con éxito.");
-            renderAccountView();
         });
 
-        // Inicio de sesión (Cliente o Admin)
-        loginForm.addEventListener("submit", (e) => {
+        // Inicio de sesión en Firebase Auth
+        loginForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             const email = document.getElementById("loginEmail").value.trim().toLowerCase();
             const password = document.getElementById("loginPassword").value;
 
-            if ((email === ADMIN_EMAIL || email === "aldas.dillan.da@gmail.com") && password === ADMIN_PASS) {
-                const adminSession = { name: "Dillan Aldás (Admin)", email, role: "admin" };
-                localStorage.setItem("dtech_current_user", JSON.stringify(adminSession));
-                showToast("Bienvenido al Modo Administrador.");
-                renderAccountView();
-                return;
-            }
-
-            const users = JSON.parse(localStorage.getItem("dtech_users") || "[]");
-            const found = users.find(u => u.email === email && u.password === password);
-            if (!found) {
+            try {
+                await auth.signInWithEmailAndPassword(email, password);
+                const isAdmin = email === ADMIN_EMAIL.toLowerCase();
+                showToast(isAdmin ? "Bienvenido al Modo Administrador." : "Sesión iniciada correctamente.");
+            } catch (error) {
                 showToast("Correo o contraseña incorrectos.");
-                return;
             }
-
-            localStorage.setItem("dtech_current_user", JSON.stringify(found));
-            showToast(`Bienvenido, ${found.name}.`);
-            renderAccountView();
         });
 
-        document.getElementById("logoutBtn").addEventListener("click", () => {
-            localStorage.removeItem("dtech_current_user");
+        document.getElementById("logoutBtn").addEventListener("click", async () => {
+            await auth.signOut();
             showToast("Sesión cerrada.");
-            renderAccountView();
         });
 
         function renderAccountView() {
-            updateAuthUI();
-            const user = getCurrentUser();
-            if (!user) {
+            if (!currentUser) {
                 authFormsContainer.classList.remove("hidden");
                 userDashboard.classList.add("hidden");
                 return;
             }
 
+            const isAdmin = currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
             authFormsContainer.classList.add("hidden");
             userDashboard.classList.remove("hidden");
-            document.getElementById("welcomeUserTitle").textContent = `Hola, ${user.name}`;
-            document.getElementById("welcomeUserEmail").textContent = user.email;
-            document.getElementById("userRoleBadge").textContent = user.role === "admin" ? "ADMINISTRADOR" : "CLIENTE VERIFICADO";
+
+            document.getElementById("welcomeUserTitle").textContent = `Hola, ${currentUser.displayName || (isAdmin ? "Dillan Aldás" : "Cliente")}`;
+            document.getElementById("welcomeUserEmail").textContent = currentUser.email;
+            document.getElementById("userRoleBadge").textContent = isAdmin ? "ADMINISTRADOR" : "CLIENTE VERIFICADO";
 
             const adminPanel = document.getElementById("adminPanelSection");
-            if (user.role === "admin") {
+            if (isAdmin) {
                 adminPanel.classList.remove("hidden");
-                renderAdminInventory();
+                subscribeAdminInventory();
             } else {
                 adminPanel.classList.add("hidden");
             }
         }
 
-        // Gestión de Productos (Administrador)
+        // Publicar / Editar Producto en Firestore
         const productAdminForm = document.getElementById("productAdminForm");
         const prodImageFile = document.getElementById("prodImageFile");
         let uploadedImageBase64 = "";
@@ -456,12 +440,17 @@ document.addEventListener("DOMContentLoaded", () => {
         prodImageFile?.addEventListener("change", (e) => {
             const file = e.target.files[0];
             if (!file) return;
+            if (file.size > 650000) {
+                showToast("La imagen debe pesar menos de 650 KB o usa una URL externa.");
+                prodImageFile.value = "";
+                return;
+            }
             const reader = new FileReader();
             reader.onload = () => { uploadedImageBase64 = reader.result; };
             reader.readAsDataURL(file);
         });
 
-        productAdminForm?.addEventListener("submit", (e) => {
+        productAdminForm?.addEventListener("submit", async (e) => {
             e.preventDefault();
             const editId = document.getElementById("editProductId").value;
             const name = document.getElementById("prodName").value.trim();
@@ -472,30 +461,30 @@ document.addEventListener("DOMContentLoaded", () => {
             const desc = document.getElementById("prodDesc").value.trim();
 
             const finalImage = uploadedImageBase64 || imageUrl || "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80";
-            const products = getProducts();
 
-            if (editId) {
-                const idx = products.findIndex(p => p.id === editId);
-                if (idx !== -1) {
-                    products[idx] = { ...products[idx], name, price, stock, category, image: finalImage, desc };
+            try {
+                if (editId) {
+                    await db.collection("productos").doc(editId).update({
+                        name, price, stock, category, image: finalImage, desc
+                    });
+                    showToast("Producto actualizado en la nube.");
+                } else {
+                    await db.collection("productos").add({
+                        name,
+                        price,
+                        stock,
+                        category,
+                        image: finalImage,
+                        desc,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                    showToast("Producto publicado en la tienda.");
                 }
-                showToast("Producto actualizado.");
-            } else {
-                products.unshift({
-                    id: "prod-" + Date.now(),
-                    name,
-                    price,
-                    stock,
-                    category,
-                    image: finalImage,
-                    desc
-                });
-                showToast("Producto publicado en la tienda.");
+                resetAdminForm();
+            } catch (error) {
+                console.error("Error guardando producto:", error);
+                showToast("Error al guardar en Firestore: " + error.message);
             }
-
-            saveProducts(products);
-            resetAdminForm();
-            renderAdminInventory();
         });
 
         function resetAdminForm() {
@@ -508,51 +497,111 @@ document.addEventListener("DOMContentLoaded", () => {
 
         document.getElementById("cancelEditBtn")?.addEventListener("click", resetAdminForm);
 
-        function renderAdminInventory() {
+        let adminUnsubscribe = null;
+        function subscribeAdminInventory() {
+            if (adminUnsubscribe) return;
             const list = document.getElementById("adminProductsList");
             const countEl = document.getElementById("adminProductCount");
-            const products = getProducts();
-            countEl.textContent = products.length;
 
-            list.innerHTML = products.map(p => `
-                <div class="admin-product-row">
-                    <div>
-                        <strong style="display:block;">${p.name}</strong>
-                        <span style="font-size:0.82rem; color: var(--text-muted);">${p.category} • $${Number(p.price).toFixed(2)} • Stock: ${p.stock}</span>
-                    </div>
-                    <div class="admin-row-actions">
-                        <button class="btn-sm btn-edit" data-id="${p.id}">Editar</button>
-                        <button class="btn-sm btn-del" data-id="${p.id}">Borrar</button>
-                    </div>
-                </div>
-            `).join("");
+            adminUnsubscribe = db.collection("productos").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
+                const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                countEl.textContent = items.length;
 
-            list.querySelectorAll(".btn-edit").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    const prod = getProducts().find(p => p.id === btn.getAttribute("data-id"));
-                    if (!prod) return;
-                    document.getElementById("editProductId").value = prod.id;
-                    document.getElementById("prodName").value = prod.name;
-                    document.getElementById("prodPrice").value = prod.price;
-                    document.getElementById("prodStock").value = prod.stock;
-                    document.getElementById("prodCategory").value = prod.category;
-                    document.getElementById("prodImage").value = prod.image.startsWith("data:") ? "" : prod.image;
-                    document.getElementById("prodDesc").value = prod.desc;
-                    document.getElementById("productFormTitle").textContent = "Editando Producto";
-                    document.getElementById("cancelEditBtn").classList.remove("hidden");
+                if (items.length === 0) {
+                    list.innerHTML = `
+                        <p style="color: var(--text-muted); margin-bottom: 1rem;">Aún no tienes productos en Firestore.</p>
+                        <button type="button" id="seedDefaultBtn" class="btn-nexxt" style="border:none; cursor:pointer;">Cargar 4 Productos Iniciales</button>
+                    `;
+                    document.getElementById("seedDefaultBtn")?.addEventListener("click", seedInitialProducts);
+                    return;
+                }
+
+                list.innerHTML = items.map(p => `
+                    <div class="admin-product-row">
+                        <div>
+                            <strong style="display:block;">${p.name}</strong>
+                            <span style="font-size:0.82rem; color: var(--text-muted);">${p.category} • $${Number(p.price).toFixed(2)} • Stock: ${p.stock}</span>
+                        </div>
+                        <div class="admin-row-actions">
+                            <button class="btn-sm btn-edit" data-id="${p.id}">Editar</button>
+                            <button class="btn-sm btn-del" data-id="${p.id}">Borrar</button>
+                        </div>
+                    </div>
+                `).join("");
+
+                list.querySelectorAll(".btn-edit").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        const prod = items.find(p => p.id === btn.getAttribute("data-id"));
+                        if (!prod) return;
+                        document.getElementById("editProductId").value = prod.id;
+                        document.getElementById("prodName").value = prod.name;
+                        document.getElementById("prodPrice").value = prod.price;
+                        document.getElementById("prodStock").value = prod.stock;
+                        document.getElementById("prodCategory").value = prod.category;
+                        document.getElementById("prodImage").value = (prod.image || "").startsWith("data:") ? "" : (prod.image || "");
+                        document.getElementById("prodDesc").value = prod.desc;
+                        document.getElementById("productFormTitle").textContent = "Editando Producto";
+                        document.getElementById("cancelEditBtn").classList.remove("hidden");
+                    });
                 });
-            });
 
-            list.querySelectorAll(".btn-del").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    const updated = getProducts().filter(p => p.id !== btn.getAttribute("data-id"));
-                    saveProducts(updated);
-                    renderAdminInventory();
-                    showToast("Producto eliminado.");
+                list.querySelectorAll(".btn-del").forEach(btn => {
+                    btn.addEventListener("click", async () => {
+                        try {
+                            await db.collection("productos").doc(btn.getAttribute("data-id")).delete();
+                            showToast("Producto eliminado de Firestore.");
+                        } catch (err) {
+                            showToast("Error al eliminar: " + err.message);
+                        }
+                    });
                 });
             });
         }
 
-        renderAccountView();
+        async function seedInitialProducts() {
+            const samples = [
+                {
+                    name: "SSD NVMe M.2 1TB PCIe 4.0",
+                    price: 68.00,
+                    stock: 6,
+                    category: "Hardware",
+                    image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80",
+                    desc: "Unidad de estado sólido de alta velocidad para actualización de laptops y PC. Incluye instalación opcional.",
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                },
+                {
+                    name: "Interruptor Inteligente Wi-Fi Touch (2 Canales)",
+                    price: 24.50,
+                    stock: 10,
+                    category: "Domótica",
+                    image: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=80",
+                    desc: "Compatible con Alexa, Google Home y app móvil. Panel de vidrio templado con control remoto.",
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                },
+                {
+                    name: "Licencia Windows 11 Pro + Office 2021 Pro Plus",
+                    price: 29.00,
+                    stock: 25,
+                    category: "Software",
+                    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+                    desc: "Activación original permanente con soporte remoto incluido para instalación.",
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                },
+                {
+                    name: "Memoria RAM DDR4 16GB 3200MHz Laptop",
+                    price: 42.00,
+                    stock: 8,
+                    category: "Hardware",
+                    image: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80",
+                    desc: "Módulo SODIMM de alto rendimiento para multitarea fluida y mejora de rendimiento.",
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                }
+            ];
+
+            for (const item of samples) {
+                await db.collection("productos").add(item);
+            }
+            showToast("4 productos iniciales cargados en Firebase.");
+        }
     }
 });
