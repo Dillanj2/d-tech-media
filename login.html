@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenta y Administración | D-Tech Media Solutions</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M6 7H24C35.0457 7 44 14.6112 44 24C44 33.3888 35.0457 41 24 41H6V7Z' fill='%23090d16' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M15 16H23C28.5228 16 33 19.5817 33 24C33 28.4183 28.5228 32 23 32H15V16Z' fill='%23FFFFFF'/%3E%3Cpath d='M4 24H19' stroke='%23090d16' stroke-width='3.5'/%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header id="navbar" class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo" aria-label="D-Tech Media Solutions">
+                <svg width="230" height="46" viewBox="0 0 260 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 10H23C33.4934 10 42 17.6112 42 27C42 36.3888 33.4934 44 23 44H6V10Z" fill="#00b4d8" fill-opacity="0.15" stroke="#38bdf8" stroke-width="2.8"/>
+                    <path d="M15 19H22C26.9706 19 31 22.5817 31 27C31 31.4183 26.9706 35 22 35H15V19Z" fill="#FFFFFF"/>
+                    <path d="M4 27H18" stroke="#090d16" stroke-width="3.5"/>
+                    <text x="54" y="29" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5">D-Tech</text>
+                    <text x="55" y="44" fill="#38bdf8" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="700" font-size="10.5" letter-spacing="2.6">MEDIA SOLUTIONS</text>
+                </svg>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="servicios.html">Soluciones</a></li>
+                <li><a href="tienda.html">Tienda</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="tienda.html" class="nav-cart-btn" aria-label="Ver carrito">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    <span class="cart-badge" id="navCartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-page-container">
+        <!-- VISTA 1: Formularios de Login y Registro (Visible si NO hay sesión activa) -->
+        <div class="auth-box" id="authFormsContainer">
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin">Iniciar Sesión</button>
+                <button class="auth-tab" id="tabRegister">Crear Cuenta</button>
+            </div>
+
+            <!-- Formulario Login -->
+            <form id="loginForm" class="auth-form">
+                <h3>Bienvenido a D-Tech</h3>
+                <p class="auth-desc">Ingresa para comprar en la tienda o administrar el catálogo.</p>
+                
+                <div class="form-group">
+                    <label for="loginEmail">Correo electrónico</label>
+                    <input type="email" id="loginEmail" required placeholder="tu@correo.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-nexxt" style="width: 100%; justify-content: center; border: none; cursor: pointer;">
+                    Entrar a mi cuenta
+                </button>
+                <p class="admin-hint">Acceso Administrador: <code>admin@dtech.com</code> / <code>Dtech2026</code></p>
+            </form>
+
+            <!-- Formulario Registro -->
+            <form id="registerForm" class="auth-form hidden">
+                <h3>Registro de Cliente</h3>
+                <p class="auth-desc">Crea tu cuenta en segundos para realizar pedidos en línea.</p>
+                
+                <div class="form-group">
+                    <label for="regName">Nombre completo</label>
+                    <input type="text" id="regName" required placeholder="Ej. Carlos Pérez">
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Teléfono / WhatsApp</label>
+                    <input type="tel" id="regPhone" required placeholder="0999999999">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Correo electrónico</label>
+                    <input type="email" id="regEmail" required placeholder="tu@correo.com">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Contraseña</label>
+                    <input type="password" id="regPassword" required minlength="6" placeholder="Mínimo 6 caracteres">
+                </div>
+                <button type="submit" class="btn-nexxt" style="width: 100%; justify-content: center; border: none; cursor: pointer;">
+                    Crear Cuenta
+                </button>
+            </form>
+        </div>
+
+        <!-- VISTA 2: Panel de Usuario / Administrador (Visible cuando SÍ hay sesión activa) -->
+        <div class="dashboard-container hidden" id="userDashboard">
+            <div class="dashboard-header">
+                <div>
+                    <span class="card-badge" id="userRoleBadge">CLIENTE</span>
+                    <h2 id="welcomeUserTitle">Hola, Usuario</h2>
+                    <p id="welcomeUserEmail" style="color: var(--text-muted);"></p>
+                </div>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="tienda.html" class="btn-nexxt">Ir a la Tienda</a>
+                    <button id="logoutBtn" class="btn-logout">Cerrar Sesión</button>
+                </div>
+            </div>
+
+            <!-- SECCIÓN EXCLUSIVA PARA ADMINISTRADOR -->
+            <div id="adminPanelSection" class="admin-panel hidden">
+                <div class="admin-grid">
+                    <!-- Formulario Publicar / Editar Producto -->
+                    <div class="admin-card">
+                        <h3 id="productFormTitle">Publicar Nuevo Producto</h3>
+                        <form id="productAdminForm" class="auth-form">
+                            <input type="hidden" id="editProductId">
+                            <div class="form-group">
+                                <label for="prodName">Nombre del producto</label>
+                                <input type="text" id="prodName" required placeholder="Ej. SSD NVMe Kingston 1TB PCIe 4.0">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="prodPrice">Precio (USD)</label>
+                                    <input type="number" id="prodPrice" step="0.01" min="0" required placeholder="65.00">
+                                </div>
+                                <div class="form-group">
+                                    <label for="prodStock">Stock disponible</label>
+                                    <input type="number" id="prodStock" min="0" required placeholder="5">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="prodCategory">Categoría</label>
+                                <select id="prodCategory" required>
+                                    <option value="Hardware">Hardware y Repuestos</option>
+                                    <option value="Domótica">Domótica</option>
+                                    <option value="Software">Licencias Software</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="prodImage">URL de la imagen (o sube un archivo abajo)</label>
+                                <input type="url" id="prodImage" placeholder="https://...">
+                                <input type="file" id="prodImageFile" accept="image/*" style="margin-top: 0.5rem; font-size: 0.85rem;">
+                            </div>
+                            <div class="form-group">
+                                <label for="prodDesc">Descripción breve</label>
+                                <textarea id="prodDesc" rows="3" required placeholder="Especificaciones clave, garantía, compatibilidad..."></textarea>
+                            </div>
+                            <div style="display: flex; gap: 0.8rem;">
+                                <button type="submit" class="btn-nexxt" style="border: none; cursor: pointer;">Guardar Producto</button>
+                                <button type="button" id="cancelEditBtn" class="btn-logout hidden">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Listado de Productos Publicados -->
+                    <div class="admin-card">
+                        <h3>Inventario Publicado (<span id="adminProductCount">0</span>)</h3>
+                        <div class="admin-products-list" id="adminProductsList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toastNotification" class="toast"></div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <svg width="230" height="46" viewBox="0 0 260 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 10H23C33.4934 10 42 17.6112 42 27C42 36.3888 33.4934 44 23 44H6V10Z" fill="#00b4d8" fill-opacity="0.15" stroke="#38bdf8" stroke-width="2.8"/>
+                    <path d="M15 19H22C26.9706 19 31 22.5817 31 27C31 31.4183 26.9706 35 22 35H15V19Z" fill="#FFFFFF"/>
+                    <path d="M4 27H18" stroke="#06090f" stroke-width="3.5"/>
+                    <text x="54" y="29" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5">D-Tech</text>
+                    <text x="55" y="44" fill="#38bdf8" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="700" font-size="10.5" letter-spacing="2.6">MEDIA SOLUTIONS</text>
+                </svg>
+                <p>Soluciones tecnológicas integrales en mantenimiento, domótica y equipamiento en Quito, Ecuador.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Inicio</a>
+                <a href="servicios.html">Soluciones</a>
+                <a href="tienda.html">Tienda</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 D-Tech Media Solutions. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

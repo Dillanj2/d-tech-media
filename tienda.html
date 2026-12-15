@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda | D-Tech Media Solutions</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M6 7H24C35.0457 7 44 14.6112 44 24C44 33.3888 35.0457 41 24 41H6V7Z' fill='%23090d16' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M15 16H23C28.5228 16 33 19.5817 33 24C33 28.4183 28.5228 32 23 32H15V16Z' fill='%23FFFFFF'/%3E%3Cpath d='M4 24H19' stroke='%23090d16' stroke-width='3.5'/%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header id="navbar" class="navbar scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo" aria-label="D-Tech Media Solutions">
+                <svg width="230" height="46" viewBox="0 0 260 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 10H23C33.4934 10 42 17.6112 42 27C42 36.3888 33.4934 44 23 44H6V10Z" fill="#00b4d8" fill-opacity="0.15" stroke="#38bdf8" stroke-width="2.8"/>
+                    <path d="M15 19H22C26.9706 19 31 22.5817 31 27C31 31.4183 26.9706 35 22 35H15V19Z" fill="#FFFFFF"/>
+                    <path d="M4 27H18" stroke="#090d16" stroke-width="3.5"/>
+                    <text x="54" y="29" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5">D-Tech</text>
+                    <text x="55" y="44" fill="#38bdf8" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="700" font-size="10.5" letter-spacing="2.6">MEDIA SOLUTIONS</text>
+                </svg>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="servicios.html">Soluciones</a></li>
+                <li><a href="tienda.html" class="active">Tienda</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li class="mobile-only"><a href="login.html" id="mobileAuthLink">Iniciar Sesión</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="nav-cart-btn" id="openCartBtn" aria-label="Abrir carrito">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    <span class="cart-badge" id="navCartCount">0</span>
+                </button>
+                <a href="login.html" class="nav-cta" id="authNavBtn">Ingresar</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="store-page-container">
+        <div class="store-header">
+            <span class="section-eyebrow">CATÁLOGO OFICIAL D-TECH</span>
+            <h2>Tienda de Hardware, Domótica y Software</h2>
+            <p id="storeUserBanner" class="store-notice">Inicia sesión con tu cuenta de cliente para agregar productos al carrito y generar tu orden.</p>
+        </div>
+
+        <!-- Barra de Filtros y Búsqueda -->
+        <div class="store-controls">
+            <div class="filter-tabs" id="categoryFilters">
+                <button class="filter-btn active" data-category="Todos">Todos</button>
+                <button class="filter-btn" data-category="Hardware">Hardware y Repuestos</button>
+                <button class="filter-btn" data-category="Domótica">Domótica</button>
+                <button class="filter-btn" data-category="Software">Licencias Software</button>
+            </div>
+            <div class="search-box">
+                <span class="material-symbols-outlined">search</span>
+                <input type="text" id="storeSearchInput" placeholder="Buscar SSD, RAM, interruptor, Office...">
+            </div>
+        </div>
+
+        <!-- Cuadrícula de Productos (Se llena dinámicamente desde JS) -->
+        <div class="products-grid" id="productsGrid"></div>
+    </main>
+
+    <!-- Panel Lateral del Carrito -->
+    <div class="cart-drawer-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Tu Carrito de Compra</h3>
+            <button id="closeCartBtn" class="close-drawer"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer"></div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total estimado:</span>
+                <strong id="cartTotalAmount">$0.00</strong>
+            </div>
+            <button id="checkoutWhatsappBtn" class="btn-action btn-wp" style="width: 100%; border: none; cursor: pointer;">
+                Completar Pedido por WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast de notificación -->
+    <div id="toastNotification" class="toast"></div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <svg width="230" height="46" viewBox="0 0 260 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 10H23C33.4934 10 42 17.6112 42 27C42 36.3888 33.4934 44 23 44H6V10Z" fill="#00b4d8" fill-opacity="0.15" stroke="#38bdf8" stroke-width="2.8"/>
+                    <path d="M15 19H22C26.9706 19 31 22.5817 31 27C31 31.4183 26.9706 35 22 35H15V19Z" fill="#FFFFFF"/>
+                    <path d="M4 27H18" stroke="#06090f" stroke-width="3.5"/>
+                    <text x="54" y="29" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5">D-Tech</text>
+                    <text x="55" y="44" fill="#38bdf8" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="700" font-size="10.5" letter-spacing="2.6">MEDIA SOLUTIONS</text>
+                </svg>
+                <p>Soluciones tecnológicas integrales en mantenimiento, domótica y equipamiento en Quito, Ecuador.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Inicio</a>
+                <a href="servicios.html">Soluciones</a>
+                <a href="tienda.html">Tienda</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="login.html">Cuenta / Admin</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 D-Tech Media Solutions. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

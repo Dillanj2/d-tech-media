@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>D-Tech Media Solutions | Tecnología, Domótica y Soporte</title>
-    <!-- Tipografía moderna estilo corporativo -->
+    <title>D-Tech Media Solutions | Tecnología, Domótica y Tienda</title>
+    <meta name="description" content="Soluciones tecnológicas integrales en Quito: servicio técnico, domótica, repuestos, hardware y licencias.">
+    <meta property="og:title" content="D-Tech Media Solutions">
+    <meta property="og:description" content="Servicio técnico especializado, domótica y tienda de hardware y licencias.">
+    <meta property="og:type" content="website">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M6 7H24C35.0457 7 44 14.6112 44 24C44 33.3888 35.0457 41 24 41H6V7Z' fill='%23090d16' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M15 16H23C28.5228 16 33 19.5817 33 24C33 28.4183 28.5228 32 23 32H15V16Z' fill='%23FFFFFF'/%3E%3Cpath d='M4 24H19' stroke='%23090d16' stroke-width='3.5'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,24 +17,43 @@
 </head>
 <body>
 
-    <!-- Barra de Navegación Dinámica -->
+    <!-- Barra de Navegación Unificada -->
     <header id="navbar" class="navbar">
-        <a href="index.html" class="logo" aria-label="D-Tech Media Solutions">
-            <svg width="240" height="48" viewBox="0 0 260 54" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Isotipo D Angular -->
-                <path d="M6 10H23C33.4934 10 42 17.6112 42 27C42 36.3888 33.4934 44 23 44H6V10Z" fill="#00b4d8" fill-opacity="0.15" stroke="#38bdf8" stroke-width="2.8"/>
-                <path d="M15 19H22C26.9706 19 31 22.5817 31 27C31 31.4183 26.9706 35 22 35H15V19Z" fill="#FFFFFF"/>
-                <path d="M4 27H18" stroke="#090d16" stroke-width="3.5"/>
-                <!-- Texto -->
-                <text x="54" y="29" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5">D-Tech</text>
-                <text x="55" y="44" fill="#38bdf8" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="700" font-size="10.5" letter-spacing="2.6">MEDIA SOLUTIONS</text>
-            </svg>
-        </a>
+        <div class="nav-container">
+            <a href="index.html" class="logo" aria-label="D-Tech Media Solutions">
+                <svg width="230" height="46" viewBox="0 0 260 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 10H23C33.4934 10 42 17.6112 42 27C42 36.3888 33.4934 44 23 44H6V10Z" fill="#00b4d8" fill-opacity="0.15" stroke="#38bdf8" stroke-width="2.8"/>
+                    <path d="M15 19H22C26.9706 19 31 22.5817 31 27C31 31.4183 26.9706 35 22 35H15V19Z" fill="#FFFFFF"/>
+                    <path d="M4 27H18" stroke="#090d16" stroke-width="3.5"/>
+                    <text x="54" y="29" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5">D-Tech</text>
+                    <text x="55" y="44" fill="#38bdf8" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="700" font-size="10.5" letter-spacing="2.6">MEDIA SOLUTIONS</text>
+                </svg>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="servicios.html">Soluciones</a></li>
+                <li><a href="tienda.html">Tienda</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li class="mobile-only"><a href="login.html" id="mobileAuthLink">Iniciar Sesión</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="tienda.html" class="nav-cart-btn" aria-label="Ver carrito">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    <span class="cart-badge" id="navCartCount">0</span>
+                </a>
+                <a href="login.html" class="nav-cta" id="authNavBtn">Ingresar</a>
+            </div>
+        </div>
     </header>
 
     <!-- Carrusel Hero Estilo Nexxt Solutions -->
     <section class="hero-slider">
-        <!-- Slide 1 -->
         <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1920&q=85');">
             <div class="slide-overlay"></div>
             <div class="slide-content">
@@ -42,7 +64,6 @@
             </div>
         </div>
 
-        <!-- Slide 2 -->
         <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=85');">
             <div class="slide-overlay"></div>
             <div class="slide-content">
@@ -53,18 +74,16 @@
             </div>
         </div>
 
-        <!-- Slide 3 -->
         <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1920&q=85');">
             <div class="slide-overlay"></div>
             <div class="slide-content">
-                <span class="slide-tag">HARDWARE Y REPUESTOS</span>
-                <h1>Equipamiento confiable<br>de alto desempeño.</h1>
-                <p>Componentes originales, repuestos garantizados y productos tecnológicos seleccionados con asesoría directa.</p>
-                <a href="contacto.html" class="btn-nexxt">Consultar catálogo <span class="material-symbols-outlined">arrow_forward</span></a>
+                <span class="slide-tag">TIENDA D-TECH</span>
+                <h1>Hardware, repuestos y<br>licencias originales.</h1>
+                <p>Regístrate en nuestra tienda en línea y adquiere componentes, accesorios y software con entrega directa.</p>
+                <a href="tienda.html" class="btn-nexxt">Ir a la tienda <span class="material-symbols-outlined">arrow_forward</span></a>
             </div>
         </div>
 
-        <!-- Controles del Carrusel -->
         <button class="slider-arrow prev" aria-label="Anterior">&#10094;</button>
         <button class="slider-arrow next" aria-label="Siguiente">&#10095;</button>
         <div class="slider-dots">
@@ -74,7 +93,7 @@
         </div>
     </section>
 
-    <!-- Sección de Divisiones con Animación Reveal y Zoom al Hover -->
+    <!-- Sección de Divisiones -->
     <section class="divisions-section">
         <div class="section-header reveal">
             <span class="section-eyebrow">NUESTRAS LÍNEAS DE SOLUCIÓN</span>
@@ -82,7 +101,6 @@
         </div>
 
         <div class="divisions-grid">
-            <!-- Tarjeta Panorámica 1 -->
             <div class="nexxt-card reveal">
                 <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=1400&q=80');"></div>
                 <div class="card-gradient"></div>
@@ -94,7 +112,6 @@
                 </div>
             </div>
 
-            <!-- Tarjeta Panorámica 2 -->
             <div class="nexxt-card reveal">
                 <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=1400&q=80');"></div>
                 <div class="card-gradient"></div>
@@ -106,27 +123,26 @@
                 </div>
             </div>
 
-            <!-- Tarjeta Panorámica 3 -->
             <div class="nexxt-card reveal">
                 <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80');"></div>
                 <div class="card-gradient"></div>
                 <div class="card-info">
-                    <span class="card-badge">VENTA Y REPUESTOS</span>
-                    <h3>Componentes y equipos listos para instalar</h3>
-                    <p>Suministro de hardware nuevo, almacenamiento SSD, memoria RAM, periféricos y repuestos certificados.</p>
-                    <a href="contacto.html" class="link-arrow">Solicitar cotización <span class="material-symbols-outlined">east</span></a>
+                    <span class="card-badge">TIENDA EN LÍNEA</span>
+                    <h3>Componentes, equipos y software</h3>
+                    <p>Compra almacenamiento SSD, memoria RAM, dispositivos smart y licencias activadas desde nuestra tienda.</p>
+                    <a href="tienda.html" class="link-arrow">Explorar tienda <span class="material-symbols-outlined">east</span></a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Pilares de Confianza (Transición Elegante) -->
+    <!-- Pilares de Confianza -->
     <section class="pillars-section">
         <div class="pillars-container">
             <div class="pillar-item reveal">
                 <span class="material-symbols-outlined pillar-icon">verified</span>
                 <h4>Respaldo Técnico</h4>
-                <p>Diagnóstico claro y garantía real en cada reparación o instalación ejecutada.</p>
+                <p>Diagnóstico claro y garantía real en cada reparación, producto o instalación ejecutada.</p>
             </div>
             <div class="pillar-item reveal">
                 <span class="material-symbols-outlined pillar-icon">memory</span>
@@ -141,7 +157,7 @@
         </div>
     </section>
 
-    <!-- Banner Final de Llamado a la Acción -->
+    <!-- Banner Final -->
     <section class="cta-banner reveal">
         <div class="cta-box">
             <h2>¿Listo para modernizar tu equipo o espacio?</h2>
@@ -150,25 +166,30 @@
         </div>
     </section>
 
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/593962585121?text=Hola%20D-Tech%20Media%20Solutions,%20necesito%20asesoría." target="_blank" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+        <span class="material-symbols-outlined">chat</span>
+    </a>
+
     <!-- Footer Corporativo -->
     <footer>
         <div class="footer-content">
             <div class="footer-brand">
-                <div class="footer-brand">
-                    <svg width="240" height="48" viewBox="0 0 260 54" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M6 10H23C33.4934 10 42 17.6112 42 27C42 36.3888 33.4934 44 23 44H6V10Z" fill="#00b4d8" fill-opacity="0.15" stroke="#38bdf8" stroke-width="2.8"/>
-                        <path d="M15 19H22C26.9706 19 31 22.5817 31 27C31 31.4183 26.9706 35 22 35H15V19Z" fill="#FFFFFF"/>
-                        <path d="M4 27H18" stroke="#06090f" stroke-width="3.5"/>
-                        <text x="54" y="29" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5">D-Tech</text>
-                        <text x="55" y="44" fill="#38bdf8" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="700" font-size="10.5" letter-spacing="2.6">MEDIA SOLUTIONS</text>
-                    </svg>
-                    <p>Soluciones tecnológicas integrales en mantenimiento, domótica y equipamiento.</p>
-                </div>
+                <svg width="230" height="46" viewBox="0 0 260 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 10H23C33.4934 10 42 17.6112 42 27C42 36.3888 33.4934 44 23 44H6V10Z" fill="#00b4d8" fill-opacity="0.15" stroke="#38bdf8" stroke-width="2.8"/>
+                    <path d="M15 19H22C26.9706 19 31 22.5817 31 27C31 31.4183 26.9706 35 22 35H15V19Z" fill="#FFFFFF"/>
+                    <path d="M4 27H18" stroke="#06090f" stroke-width="3.5"/>
+                    <text x="54" y="29" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="800" font-size="22" letter-spacing="-0.5">D-Tech</text>
+                    <text x="55" y="44" fill="#38bdf8" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="700" font-size="10.5" letter-spacing="2.6">MEDIA SOLUTIONS</text>
+                </svg>
+                <p>Soluciones tecnológicas integrales en mantenimiento, domótica y equipamiento en Quito, Ecuador.</p>
             </div>
             <div class="footer-links">
                 <a href="index.html">Inicio</a>
                 <a href="servicios.html">Soluciones</a>
+                <a href="tienda.html">Tienda</a>
                 <a href="contacto.html">Contacto</a>
+                <a href="login.html">Cuenta / Admin</a>
             </div>
         </div>
         <div class="footer-bottom">
