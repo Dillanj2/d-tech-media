@@ -1,329 +1,157 @@
-/* Reseteo básico */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
+/* --- Estilo Corporativo Inspirado en Nexxt Solutions --- */
 
-body {
-    background-color: #f4f7f6;
-    color: #333;
-}
-
-/* Barra de navegación */
+/* Efecto cristal en la barra superior */
 .navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #1e293b;
-    padding: 1rem 2rem;
-    color: #fff;
+    background-color: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
 }
 
-.logo .brand-sub {
+/* Hero Principal con Imagen de Fondo Tecnológica */
+.nexxt-hero {
+    position: relative;
+    height: 92vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 1.5rem;
+    margin-top: 65px;
+    background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0.95) 100%);
+}
+
+.nexxt-hero .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.hero-tag, .division-tag {
+    display: inline-block;
     color: var(--accent);
     font-size: 0.8rem;
-    display: block;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-top: 1px;
-}
-
-.nav-links {
-    list-style: none;
-    display: flex;
-    gap: 1.5rem;
-}
-
-.nav-links a {
-    color: #cbd5e1;
-    text-decoration: none;
-    transition: color 0.3s;
-}
-
-.nav-links a:hover {
-    color: #38bdf8;
-}
-
-/* Sección Hero (Principal) */
-.hero-section {
-    height: 80vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    color: white;
-    padding: 0 1rem;
-}
-
-.hero-content h1 {
-    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
     margin-bottom: 1rem;
+    text-transform: uppercase;
 }
 
-.hero-content p {
-    font-size: 1.2rem;
-    color: #94a3b8;
-    margin-bottom: 2rem;
+.nexxt-hero h1 {
+    font-size: 3.4rem;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+    font-weight: 800;
 }
 
-.btn-primary {
-    background-color: #38bdf8;
-    color: #0f172a;
-    border: none;
-    padding: 0.75rem 1.5rem;
-    font-size: 1rem;
-    font-weight: bold;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background 0.3s;
-}
-
-.btn-primary:hover {
-    background-color: #0ea5e9;
-}
-
-/* --- Sección de Contacto --- */
-.contact-subtitle {
-    max-width: 600px;
-    margin: 0 auto 3rem auto;
-    color: var(--text-muted);
-}
-
-.contact-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2rem;
-    max-width: 1100px;
-    margin: 0 auto;
-}
-
-.contact-card {
-    background-color: var(--bg-light);
-    border: 1px solid #334155;
-    padding: 2.5rem 1.5rem;
-    border-radius: 8px;
-    width: 320px;
-    text-align: center;
+/* Bloques Panorámicos de Divisiones */
+.divisions-container {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 0 1.5rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.3s;
+    gap: 2rem;
 }
 
-.contact-card:hover {
-    transform: translateY(-3px);
+.division-banner {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    padding: 3rem;
+    border: 1px solid #334155;
+    transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
-.contact-icon {
-    font-size: 3.5rem;
+.division-banner:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+/* Fondos visuales diferenciados por división */
+.banner-domotica {
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 35%, rgba(15, 23, 42, 0.45) 100%),
+                url('https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+}
+
+.banner-soporte {
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 35%, rgba(15, 23, 42, 0.45) 100%),
+                url('https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+}
+
+.banner-ventas {
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 35%, rgba(15, 23, 42, 0.45) 100%),
+                url('https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+}
+
+.division-content {
+    max-width: 540px;
+    z-index: 2;
+}
+
+.division-content h2 {
+    font-size: 2.2rem;
+    line-height: 1.2;
     margin-bottom: 1rem;
-}
-
-/* Colores específicos de iconos */
-.icon-wp { color: #25d366; }
-.icon-mail { color: #38bdf8; }
-.icon-maps { color: #ef4444; }
-
-.contact-card h3 {
-    font-size: 1.4rem;
-    margin-bottom: 0.8rem;
-}
-
-.contact-card p {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin-bottom: 1.5rem;
-}
-
-/* Botones de acción general */
-.btn-action {
-    text-decoration: none;
-    padding: 0.75rem 1.5rem;
-    font-weight: bold;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    transition: background-color 0.3s, opacity 0.3s;
     color: #ffffff;
 }
 
-/* Colores específicos de botones */
-.btn-wp { background-color: #25d366; color: #fff; }
-.btn-wp:hover { background-color: #1ebd59; }
-
-.btn-mail { background-color: #0284c7; }
-.btn-mail:hover { background-color: #0369a1; }
-
-.btn-maps { background-color: #dc2626; }
-.btn-maps:hover { background-color: #b91c1c; }
-
-/* Pie de página */
-footer {
-    background-color: #0f172a;
-    color: #64748b;
-    text-align: center;
-    padding: 1.5rem;
-    font-size: 0.9rem;
-}
-
-.contact-page-container {
-    min-height: 85vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-top: 100px; 
-    background-color: var(--bg-dark);
-}
-
-.nav-links a.active {
-    color: var(--accent);
-    font-weight: bold;
-}
-
-/* --- Nuevos Estilos para la Subpágina de Servicios --- */
-.services-page-container {
-    min-height: 90vh;
-    padding-top: 120px;
-    padding-bottom: 4rem;
-    background-color: var(--bg-dark);
-}
-
-.services-section-exclusive {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    text-align: center;
-}
-
-.services-section-exclusive h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1rem;
-    letter-spacing: -0.5px;
-}
-
-.services-subtitle {
-    color: var(--text-muted);
-    max-width: 650px;
-    margin: 0 auto 4rem auto;
-    font-size: 1.1rem;
-}
-
-.services-grid-exclusive {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2.5rem;
-}
-
-.service-card-exclusive {
-    background-color: var(--bg-light);
-    border: 1px solid #334155;
-    padding: 3rem 2rem;
-    border-radius: 12px;
-    width: 360px;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-}
-
-.service-card-exclusive:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent);
-    box-shadow: 0 10px 25px -10px rgba(56, 189, 248, 0.15);
-}
-
-.icon-exclusive {
-    font-size: 3.5rem;
-    color: var(--accent);
-    margin-bottom: 1.5rem;
-}
-
-.service-card-exclusive h3 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    color: var(--text-main);
-}
-
-.card-desc {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin-bottom: 1.5rem;
-    min-height: 45px;
-}
-
-/* Listas internas de características */
-.service-features {
-    list-style: none;
-    margin-bottom: 2.5rem;
-    flex-grow: 1; /* Empuja el botón al fondo para que todas las tarjetas se alineen perfectamente */
-}
-
-.service-features li {
+.division-content p {
     color: #cbd5e1;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    margin-bottom: 0.8rem;
-    position: relative;
-    padding-left: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 1.8rem;
 }
 
-/* Pequeño punto azul decorativo antes de cada elemento */
-.service-features li::before {
-    content: "•";
+/* Botón estilo "Descúbrelo" con flecha animada */
+.btn-discover {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     color: var(--accent);
-    font-size: 1.2rem;
-    position: absolute;
-    left: 0;
-    top: -2px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--accent);
+    transition: gap 0.3s ease, color 0.3s ease;
 }
 
-/* Botón de acción para servicios */
-.btn-service-action {
-    display: block;
+.btn-discover:hover {
+    gap: 0.9rem;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+/* Franja final de respaldo */
+.brand-trust {
+    background-color: var(--bg-light);
+    border-top: 1px solid #334155;
+    padding: 4.5rem 1.5rem;
     text-align: center;
-    text-decoration: none;
-    background-color: transparent;
-    color: var(--accent);
-    border: 2px solid var(--accent);
-    padding: 0.8rem 1.5rem;
-    font-weight: bold;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    transition: background-color 0.3s, color 0.3s;
 }
 
-.btn-service-action:hover {
-    background-color: var(--accent);
-    color: var(--bg-dark);
+.trust-content h3 {
+    font-size: 1.9rem;
+    margin-bottom: 0.8rem;
 }
 
-/* Botón alternativo para el Home */
-.hero-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
+.trust-content p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
 }
 
-.btn-outline {
-    border: 2px solid #475569;
-    color: var(--text-main);
-    text-decoration: none;
-    padding: 0.8rem 2rem;
-    font-size: 1rem;
-    font-weight: bold;
-    border-radius: 6px;
-    transition: border-color 0.3s, background-color 0.3s;
-    display: inline-block;
-}
-
-.btn-outline:hover {
-    border-color: var(--text-main);
-    background-color: rgba(255, 255, 255, 0.05);
+/* Ajuste responsivo para celulares */
+@media (max-width: 768px) {
+    .nexxt-hero h1 { font-size: 2.3rem; }
+    .division-banner { padding: 2rem 1.5rem; min-height: 300px; }
+    .division-content h2 { font-size: 1.7rem; }
 }
