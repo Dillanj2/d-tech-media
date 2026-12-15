@@ -4,85 +4,169 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>D-Tech Media Solutions | Tecnología, Domótica y Soporte</title>
-    <link rel="stylesheet" href="styles.css">
+    <!-- Tipografía moderna estilo corporativo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- Barra de Navegación Corporativa -->
-    <header>
-        <nav class="navbar">
-            <div class="logo">D-Tech <span class="brand-sub">Media Solutions</span></div>
+    <!-- Barra de Navegación Dinámica -->
+    <header id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                D-Tech <span class="brand-sub">Media Solutions</span>
+            </a>
             <ul class="nav-links">
                 <li><a href="index.html" class="active">Inicio</a></li>
                 <li><a href="servicios.html">Soluciones</a></li>
                 <li><a href="contacto.html">Contacto</a></li>
             </ul>
-        </nav>
+            <a href="contacto.html" class="nav-cta">Cotizar</a>
+        </div>
     </header>
 
-    <!-- Banner Principal (Hero estilo Nexxt) -->
-    <section class="nexxt-hero">
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-            <span class="hero-tag">INNOVACIÓN Y CONECTIVIDAD</span>
-            <h1>Tecnología que impulsa tu hogar y tu negocio.</h1>
-            <p>Soluciones integrales en domótica, soporte técnico especializado, mantenimiento preventivo y distribución de equipamiento.</p>
-            <div class="hero-buttons">
-                <a href="servicios.html" class="btn-primary">Descúbrelo</a>
-                <a href="contacto.html" class="btn-outline">Cotizar ahora</a>
+    <!-- Carrusel Hero Estilo Nexxt Solutions -->
+    <section class="hero-slider">
+        <!-- Slide 1 -->
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1920&q=85');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <span class="slide-tag">AUTOMATIZACIÓN INTELIGENTE</span>
+                <h1>Hogares más inteligentes,<br>vidas más simples.</h1>
+                <p>Control total de iluminación, seguridad IP, cerraduras inteligentes y ecosistemas conectados a tu medida.</p>
+                <a href="servicios.html" class="btn-nexxt">Descúbrelo <span class="material-symbols-outlined">arrow_forward</span></a>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=85');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <span class="slide-tag">INGENIERÍA Y SOPORTE</span>
+                <h1>Tecnología que impulsa<br>tu productividad.</h1>
+                <p>Diagnóstico especializado, mantenimiento preventivo y optimización de equipos informáticos sin interrupciones.</p>
+                <a href="servicios.html" class="btn-nexxt">Ver soluciones <span class="material-symbols-outlined">arrow_forward</span></a>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1920&q=85');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <span class="slide-tag">HARDWARE Y REPUESTOS</span>
+                <h1>Equipamiento confiable<br>de alto desempeño.</h1>
+                <p>Componentes originales, repuestos garantizados y productos tecnológicos seleccionados con asesoría directa.</p>
+                <a href="contacto.html" class="btn-nexxt">Consultar catálogo <span class="material-symbols-outlined">arrow_forward</span></a>
+            </div>
+        </div>
+
+        <!-- Controles del Carrusel -->
+        <button class="slider-arrow prev" aria-label="Anterior">&#10094;</button>
+        <button class="slider-arrow next" aria-label="Siguiente">&#10095;</button>
+        <div class="slider-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+        </div>
+    </section>
+
+    <!-- Sección de Divisiones con Animación Reveal y Zoom al Hover -->
+    <section class="divisions-section">
+        <div class="section-header reveal">
+            <span class="section-eyebrow">NUESTRAS LÍNEAS DE SOLUCIÓN</span>
+            <h2>Diseñadas para cada entorno</h2>
+        </div>
+
+        <div class="divisions-grid">
+            <!-- Tarjeta Panorámica 1 -->
+            <div class="nexxt-card reveal">
+                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=1400&q=80');"></div>
+                <div class="card-gradient"></div>
+                <div class="card-info">
+                    <span class="card-badge">DOMÓTICA</span>
+                    <h3>Control y seguridad desde cualquier lugar</h3>
+                    <p>Integramos sensores, iluminación inteligente, cámaras y asistentes de voz en una sola plataforma intuitiva.</p>
+                    <a href="servicios.html" class="link-arrow">Explorar domótica <span class="material-symbols-outlined">east</span></a>
+                </div>
+            </div>
+
+            <!-- Tarjeta Panorámica 2 -->
+            <div class="nexxt-card reveal">
+                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=1400&q=80');"></div>
+                <div class="card-gradient"></div>
+                <div class="card-info">
+                    <span class="card-badge">SERVICIO TÉCNICO</span>
+                    <h3>Mantenimiento preciso y actualización</h3>
+                    <p>Mantenimiento preventivo y correctivo de laptops, estaciones de trabajo y redes domésticas o comerciales.</p>
+                    <a href="servicios.html" class="link-arrow">Ver planes de soporte <span class="material-symbols-outlined">east</span></a>
+                </div>
+            </div>
+
+            <!-- Tarjeta Panorámica 3 -->
+            <div class="nexxt-card reveal">
+                <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80');"></div>
+                <div class="card-gradient"></div>
+                <div class="card-info">
+                    <span class="card-badge">VENTA Y REPUESTOS</span>
+                    <h3>Componentes y equipos listos para instalar</h3>
+                    <p>Suministro de hardware nuevo, almacenamiento SSD, memoria RAM, periféricos y repuestos certificados.</p>
+                    <a href="contacto.html" class="link-arrow">Solicitar cotización <span class="material-symbols-outlined">east</span></a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Bloques Panorámicos de Divisiones (Estilo Nexxt) -->
-    <section class="divisions-container">
-        
-        <!-- División 1: Domótica -->
-        <div class="division-banner banner-domotica">
-            <div class="division-content">
-                <span class="division-tag">AUTOMATIZACIÓN</span>
-                <h2>Hogares más inteligentes, vidas más simples.</h2>
-                <p>Control total de iluminación, seguridad IP, cerraduras inteligentes y asistentes de voz instalados a medida.</p>
-                <a href="servicios.html" class="btn-discover">Descúbrelo <span class="material-symbols-outlined">arrow_forward</span></a>
+    <!-- Pilares de Confianza (Transición Elegante) -->
+    <section class="pillars-section">
+        <div class="pillars-container">
+            <div class="pillar-item reveal">
+                <span class="material-symbols-outlined pillar-icon">verified</span>
+                <h4>Respaldo Técnico</h4>
+                <p>Diagnóstico claro y garantía real en cada reparación o instalación ejecutada.</p>
             </div>
-        </div>
-
-        <!-- División 2: Soporte Técnico -->
-        <div class="division-banner banner-soporte">
-            <div class="division-content">
-                <span class="division-tag">INGENIERÍA Y SOPORTE</span>
-                <h2>Rendimiento continuo sin interrupciones.</h2>
-                <p>Mantenimiento preventivo y correctivo, diagnóstico avanzado y optimización de equipos informáticos.</p>
-                <a href="servicios.html" class="btn-discover">Descúbrelo <span class="material-symbols-outlined">arrow_forward</span></a>
+            <div class="pillar-item reveal">
+                <span class="material-symbols-outlined pillar-icon">memory</span>
+                <h4>Tecnología Actual</h4>
+                <p>Trabajamos con estándares modernos de automatización, conectividad y hardware.</p>
             </div>
-        </div>
-
-        <!-- División 3: Venta y Repuestos -->
-        <div class="division-banner banner-ventas">
-            <div class="division-content">
-                <span class="division-tag">EQUIPAMIENTO</span>
-                <h2>Hardware y repuestos de alto desempeño.</h2>
-                <p>Componentes originales, accesorios y tecnología nueva con asesoría técnica y garantía directa.</p>
-                <a href="servicios.html" class="btn-discover">Descúbrelo <span class="material-symbols-outlined">arrow_forward</span></a>
+            <div class="pillar-item reveal">
+                <span class="material-symbols-outlined pillar-icon">support_agent</span>
+                <h4>Atención Directa</h4>
+                <p>Asesoría personalizada en Quito para elegir exactamente lo que tu proyecto necesita.</p>
             </div>
-        </div>
-
-    </section>
-
-    <!-- Franja de Respaldo Institucional -->
-    <section class="brand-trust">
-        <div class="trust-content">
-            <h3>Respaldo técnico en Quito y alrededores</h3>
-            <p>Atención personalizada para hogares, oficinas y proyectos a medida.</p>
-            <a href="contacto.html" class="btn-primary">Conoce más</a>
         </div>
     </section>
 
-    <!-- Pie de Página -->
+    <!-- Banner Final de Llamado a la Acción -->
+    <section class="cta-banner reveal">
+        <div class="cta-box">
+            <h2>¿Listo para modernizar tu equipo o espacio?</h2>
+            <p>Contáctanos hoy mismo y recibe asesoría técnica sin compromiso.</p>
+            <a href="contacto.html" class="btn-nexxt">Hablar con un especialista <span class="material-symbols-outlined">arrow_forward</span></a>
+        </div>
+    </section>
+
+    <!-- Footer Corporativo -->
     <footer>
-        <p>&copy; 2026 D-Tech Media Solutions. Todos los derechos reservados.</p>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">D-Tech <span class="brand-sub">Media Solutions</span></div>
+                <p>Soluciones tecnológicas integrales en mantenimiento, domótica y equipamiento.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Inicio</a>
+                <a href="servicios.html">Soluciones</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 D-Tech Media Solutions. Todos los derechos reservados.</p>
+        </div>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
