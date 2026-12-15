@@ -712,3 +712,22 @@ footer {
     .nexxt-card { padding: 2rem 1.5rem; height: 340px; }
     .card-info h3 { font-size: 1.6rem; }
 }
+
+/* Alineación del logo SVG */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.logo:hover {
+    transform: scale(1.02);
+    opacity: 0.95;
+}
+
+@media (max-width: 480px) {
+    .logo svg {
+        width: 200px;
+        height: auto;
+    }
+}
